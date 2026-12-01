@@ -73,13 +73,16 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-// FAQ sequence: active answers follow scroll position and reverse naturally on scroll-up.
+// FAQ sequence: one answer per scroll step, reversible in both directions.
 document.addEventListener("DOMContentLoaded", () => {
   const track = document.querySelector("[data-faq-track]");
-  if (!track) return;
-  const items = [...track.querySelectorAll("[data-faq-item]")];
-  if (!items.length) return;
+  const stage = track?.querySelector(".faq-stage");
+  const items = track ? [...track.querySelectorAll("[data-faq-item]")] : [];
+  if (!track || !stage || !items.length) return;
+
   let scheduled = false;
+  let stepSize = 0;
+  let maxTravel = 0;
 
   const setActive = (index) => {
     items.forEach((item, itemIndex) => {
@@ -89,12 +92,21 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   };
 
+  const measure = () => {
+    const isMobile = window.matchMedia("(max-width: 760px)").matches;
+    stepSize = Math.round(window.innerHeight * (isMobile ? 0.83 : 0.76));
+    const stageHeight = Math.max(stage.offsetHeight, window.innerHeight);
+    maxTravel = stepSize * (items.length - 1);
+    track.style.height = `${stageHeight + maxTravel}px`;
+    updateFAQ();
+  };
+
   const updateFAQ = () => {
-    const bounds = track.getBoundingClientRect();
-    const totalTravel = Math.max(1, track.offsetHeight - window.innerHeight);
-    const travelled = Math.min(totalTravel, Math.max(0, -bounds.top));
-    const progress = travelled / totalTravel;
-    setActive(Math.min(items.length - 1, Math.floor(progress * items.length)));
+    const travelled = Math.min(maxTravel, Math.max(0, -track.getBoundingClientRect().top));
+    const activeIndex = stepSize > 0
+      ? Math.min(items.length - 1, Math.round(travelled / stepSize))
+      : 0;
+    setActive(activeIndex);
     scheduled = false;
   };
 
@@ -105,6 +117,11 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   window.addEventListener("scroll", requestUpdate, { passive: true });
-  window.addEventListener("resize", requestUpdate, { passive: true });
-  updateFAQ();
+  window.addEventListener("resize", measure, { passive: true });
+  if ("ResizeObserver" in window) {
+    const observer = new ResizeObserver(measure);
+    observer.observe(stage);
+  }
+  measure();
+  if (document.fonts?.ready) document.fonts.ready.then(measure);
 });
