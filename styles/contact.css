@@ -43,3 +43,55 @@
     transform:translateX(50%);
   }
 }
+
+
+/* Mobile: give every approach card its own full, readable space. */
+@media (max-width:700px){
+  .contact-scroll-track{height:auto!important}
+  .contact-scroll-stage{
+    position:relative;
+    top:auto;
+    display:block;
+    min-height:0;
+    height:auto;
+    overflow:visible;
+  }
+  .contact-scroll-layout{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:2rem;
+    width:100%;
+    padding:4rem 0 3rem;
+  }
+  .contact-scroll-list{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:1rem;
+    width:100%;
+    min-height:0;
+    max-width:560px;
+    margin:0 auto;
+  }
+  .contact-scroll-card,
+  .contact-scroll-card.is-active{
+    position:relative;
+    inset:auto;
+    display:flex;
+    width:100%;
+    min-width:0;
+    min-height:clamp(340px,58svh,440px);
+    margin:0;
+    padding:clamp(1.4rem,6vw,2rem);
+    opacity:1;
+    transform:none;
+    text-align:center;
+    align-items:center;
+    justify-content:center;
+  }
+  .contact-scroll-card__number,
+  .contact-scroll-card h3,
+  .contact-scroll-card p{width:100%;text-align:center}
+  .contact-scroll-card h3{font-size:clamp(2.35rem,9vw,3.5rem);overflow-wrap:anywhere}
+  .contact-scroll-card p{max-width:34ch;margin-inline:auto}
+  .contact-scroll-card__mark{right:50%;transform:translateX(50%)}
+}
