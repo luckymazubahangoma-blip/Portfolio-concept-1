@@ -165,3 +165,60 @@
  .site-footer__bottom{font-size:.55rem}
 }
 @media(max-width:420px){.site-footer__top{grid-template-columns:1fr}.footer-brand{grid-column:auto}.site-footer__bottom{flex-direction:column}}
+
+/* HERO REFINEMENT — one unified editorial collage, not a split layout */
+.hero{min-height:min(900px,100svh);padding:7.6rem 0 3rem;overflow:hidden}
+.hero__grain{opacity:.13;background-image:radial-gradient(#77776f .6px,transparent .6px);background-size:6px 6px;mask-image:none}
+.hero-canvas{position:relative;isolation:isolate;display:flex;min-height:690px;align-items:center;overflow:hidden;background:#f1eee5}
+.hero-canvas__grid{position:absolute;inset:0;z-index:-2;opacity:.45;background-image:linear-gradient(to right,transparent calc(100% - 1px),rgba(32,33,31,.12) 1px),linear-gradient(to bottom,transparent calc(100% - 1px),rgba(32,33,31,.12) 1px);background-size:clamp(48px,7vw,100px) clamp(48px,7vw,100px)}
+.hero-copy{position:relative;z-index:5;width:min(58%,680px);padding:clamp(2rem,5vw,5rem) 0 clamp(2rem,5vw,4.5rem) clamp(1.5rem,5vw,5rem)}
+.hero__title{font-size:clamp(4.3rem,8.7vw,9rem);line-height:.84;letter-spacing:-.095em}
+.hero__title em{color:var(--blue)}
+.hero__highlight{position:relative;z-index:0;display:inline-block;padding:0 .12em .06em;color:#fff}
+.hero__highlight::before{position:absolute;z-index:-1;inset:5% -.04em 0;background:var(--blue);content:"";transform:rotate(-2deg);clip-path:polygon(1% 3%,98% 0,100% 91%,96% 100%,2% 96%,0 12%)}
+.hero__intro{max-width:390px;margin-top:1.6rem;font-size:clamp(.95rem,1.2vw,1.08rem);line-height:1.65}
+.hero__actions{gap:1.2rem;margin-top:1.5rem}
+.hero__signature{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;margin-top:3rem;padding-top:.8rem;border-top:1px solid var(--line);color:var(--muted);font-size:.58rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.hero-collage{position:absolute;z-index:1;top:3%;right:1%;width:59%;height:94%;pointer-events:none;transform:translate3d(var(--art-x,0),var(--art-y,0),0);transition:transform .35s ease-out}
+.collage-paper{position:absolute;box-shadow:0 18px 35px rgba(32,33,31,.16)}
+.collage-paper--lime{top:7%;right:9%;width:69%;height:83%;background:var(--lime);transform:rotate(5deg);clip-path:polygon(3% 0,100% 2%,96% 100%,82% 97%,67% 100%,52% 97%,36% 100%,19% 97%,0 100%)}
+.collage-paper--white{top:11%;right:12%;width:67%;height:79%;background:#fffdf7;transform:rotate(-4deg);clip-path:polygon(0 2%,96% 0,100% 16%,97% 33%,100% 50%,97% 68%,100% 98%,84% 96%,68% 100%,50% 97%,33% 100%,16% 97%,0 100%,3% 80%,0 60%,3% 40%)}
+.collage-paper--coral{top:14%;left:4%;width:25%;height:69%;background:var(--coral);transform:rotate(-9deg);clip-path:polygon(0 0,100% 2%,95% 16%,100% 32%,95% 50%,100% 70%,94% 100%,0 96%,4% 75%,0 52%,4% 30%)}
+.collage-photo{position:absolute;z-index:2;display:grid;place-items:center;overflow:hidden;box-shadow:0 14px 30px rgba(32,33,31,.2)}
+.collage-photo--portrait{top:14%;right:18%;width:32%;height:35%;background:linear-gradient(145deg,#262722 0 40%,#77766d 41% 52%,#c9c4b8 53%);border:8px solid #fffdf7;transform:rotate(7deg)}
+.collage-photo--portrait span{color:#fffdf7;font-family:var(--font-display);font-size:clamp(1.2rem,3vw,3rem);font-weight:700;letter-spacing:-.08em;line-height:.8;text-align:center;text-shadow:0 2px 12px #111}
+.collage-photo--texture{right:13%;bottom:15%;width:39%;height:31%;background:linear-gradient(160deg,transparent 0 40%,rgba(32,33,31,.9) 41% 47%,transparent 48%),linear-gradient(20deg,#f4a078 0 35%,#f6d6a0 36% 48%,#5a6c77 49% 70%,#242b31 71%);border:8px solid #fffdf7;transform:rotate(8deg)}
+.collage-blue-strip{position:absolute;z-index:4;top:43%;left:3%;padding:.35em .55em;background:var(--blue);color:white;font-family:var(--font-display);font-size:clamp(1.2rem,3.1vw,3.2rem);font-weight:700;letter-spacing:-.06em;white-space:nowrap;transform:rotate(-4deg);box-shadow:0 8px 16px rgba(32,33,31,.13)}
+.collage-sticker{position:absolute;z-index:4;right:5%;bottom:7%;display:grid;width:105px;aspect-ratio:1;place-content:center;border:1.5px solid var(--ink);border-radius:50%;background:var(--lilac);font-family:var(--font-display);font-size:.85rem;font-weight:700;line-height:.95;text-align:center;transform:rotate(10deg)}
+.collage-scribble{position:absolute;z-index:4;top:9%;left:35%;color:var(--coral);font-size:clamp(3rem,6vw,5.5rem);text-shadow:2px 2px var(--ink);animation:slow-spin 20s linear infinite}
+.collage-thread{position:absolute;z-index:4;inset:0;width:100%;height:100%;overflow:visible}
+.hero-art-caption{position:absolute;z-index:6;right:4%;bottom:5%;padding:.6rem .8rem;background:var(--paper);font-family:Georgia,serif;font-size:.9rem;font-style:italic;line-height:1.2;transform:rotate(-5deg);box-shadow:0 5px 15px rgba(32,33,31,.1)}
+@media(max-width:900px){
+ .hero{padding-top:6.5rem}
+ .hero-canvas{min-height:760px;align-items:flex-start}
+ .hero-copy{width:75%;padding:3rem 0 2rem 2.5rem}
+ .hero-collage{top:29%;right:-2%;width:76%;height:68%;opacity:.96}
+ .hero__title{font-size:clamp(4rem,10vw,7rem)}
+ .hero-art-caption{right:3%;bottom:3%}
+}
+@media(max-width:600px){
+ .hero{padding:5.8rem 0 2rem;min-height:0}
+ .hero-canvas{width:calc(100% - 1.5rem);min-height:700px;align-items:flex-start}
+ .hero-copy{width:100%;padding:2rem 1.25rem 0}
+ .hero__title{font-size:clamp(3.65rem,15vw,5.7rem)}
+ .hero__intro{max-width:300px;margin-top:1.1rem;font-size:.9rem}
+ .hero__actions{gap:.85rem;margin-top:1.2rem}
+ .hero__actions .button{min-height:47px;padding:.75rem 1rem;font-size:.78rem}
+ .hero__actions .text-link{font-size:.72rem}
+ .hero__signature{margin-top:1.5rem;font-size:.5rem}
+ .hero-collage{top:48%;right:-5%;width:94%;height:49%}
+ .collage-paper--lime{right:8%;width:78%;height:84%}
+ .collage-paper--white{right:12%;width:76%;height:80%}
+ .collage-paper--coral{left:2%;width:23%;height:68%}
+ .collage-photo--portrait{top:12%;right:18%;width:32%;height:36%;border-width:5px}
+ .collage-photo--texture{right:12%;bottom:13%;width:43%;height:31%;border-width:5px}
+ .collage-blue-strip{top:43%;left:1%;font-size:clamp(1.15rem,5vw,1.8rem)}
+ .collage-sticker{right:4%;bottom:5%;width:75px;font-size:.65rem}
+ .collage-scribble{top:6%;left:31%;font-size:2.8rem}
+ .hero-art-caption{right:2%;bottom:1%;font-size:.7rem}
+}
