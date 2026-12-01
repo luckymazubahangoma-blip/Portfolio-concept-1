@@ -398,7 +398,7 @@
 
 /* Scroll-controlled FAQ: reversible sequence with a pinned stage */
 .faq-section{position:relative;background:#20211f;color:#f7f4ec}
-.faq-scroll-track{position:relative;height:calc(5 * 76svh)}
+.faq-scroll-track{position:relative;height:100svh}
 .faq-stage{position:sticky;top:0;display:flex;min-height:100svh;align-items:center;padding:clamp(5rem,9vh,7rem) 0}
 .faq-layout{display:grid;grid-template-columns:.85fr 1.15fr;align-items:center;gap:clamp(2rem,7vw,7rem)}
 .faq-intro .eyebrow{color:#bdbdb3}.faq-intro .display-heading{font-size:clamp(3rem,6.1vw,6.2rem);line-height:.94}.faq-intro .serif-italic{color:var(--lime)}
@@ -418,7 +418,7 @@
 .faq-item.is-active h3{color:#fff}.faq-item.is-active h3::after{content:"−";transform:rotate(180deg);background:var(--lime);border-color:var(--lime);color:var(--ink)}
 .faq-item.is-active .faq-answer{grid-template-rows:1fr;opacity:1}.faq-item.is-active .faq-answer p{padding:0 1.2rem 1.25rem;transform:translateY(0)}
 @media(max-width:760px){
- .faq-scroll-track{height:calc(5 * 83svh)}.faq-stage{min-height:100svh;padding:5.5rem 0 2rem}
+ .faq-scroll-track{height:100svh}.faq-stage{min-height:100svh;padding:5.5rem 0 2rem}
  .faq-layout{grid-template-columns:1fr;gap:1.4rem}.faq-intro .display-heading{font-size:clamp(2.6rem,10vw,4.2rem)}
  .faq-intro>p:not(.eyebrow){margin-top:.65rem;font-size:.83rem}.faq-scroll-hint{margin-top:1rem;font-size:.52rem}
  .faq-list{gap:.45rem}.faq-item h3{gap:.7rem;padding:.78rem .9rem;font-size:.88rem}
