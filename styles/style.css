@@ -427,3 +427,22 @@
 }
 @media(max-width:390px){.faq-stage{padding-top:5rem}.faq-intro .display-heading{font-size:2.5rem}.faq-item h3{font-size:.81rem}}
 @media(prefers-reduced-motion:reduce){.faq-scroll-line::after{animation:none}.faq-answer,.faq-answer p,.faq-item,.faq-item h3::after{transition:none!important}}
+
+
+/* MOBILE HERO COLLAGE — clear tag spacing and fully visible sticker */
+@media(max-width:600px){
+  .collage-note--top{
+    top:5.5%;
+    right:3%;
+    z-index:9;
+  }
+  .collage-blue-strip{
+    z-index:7;
+  }
+  .collage-sticker{
+    right:1.5%;
+    bottom:4%;
+    z-index:8;
+    transform:translateX(5px) rotate(10deg);
+  }
+}
