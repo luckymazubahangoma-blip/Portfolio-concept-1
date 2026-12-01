@@ -1,4 +1,4 @@
-// Home page interactions: scroll reveals and a very subtle hero response.
+// Scroll reveals, responsive hero parallax and a lightweight reading-progress cue.
 document.addEventListener("DOMContentLoaded", () => {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const revealItems = document.querySelectorAll(".reveal");
@@ -12,22 +12,62 @@ document.addEventListener("DOMContentLoaded", () => {
         entry.target.classList.add("is-visible");
         activeObserver.unobserve(entry.target);
       });
-    }, { threshold: 0.14, rootMargin: "0px 0px -45px 0px" });
+    }, { threshold: 0.12, rootMargin: "0px 0px -48px 0px" });
 
-    revealItems.forEach((item, index) => {
-      item.style.transitionDelay = `${Math.min(index % 4, 3) * 75}ms`;
+    revealItems.forEach((item) => {
+      const siblings = item.parentElement ? [...item.parentElement.querySelectorAll(":scope > .reveal")] : [];
+      const position = Math.max(0, siblings.indexOf(item));
+      item.style.transitionDelay = `${Math.min(position, 4) * 85}ms`;
       observer.observe(item);
     });
   }
 
-  const artwork = document.querySelector(".hero-art");
-  const finePointer = window.matchMedia("(pointer: fine)").matches;
-  if (!artwork || reduceMotion || !finePointer) return;
+  if (reduceMotion) return;
 
-  window.addEventListener("pointermove", (event) => {
-    const x = (event.clientX / window.innerWidth - 0.5) * 8;
-    const y = (event.clientY / window.innerHeight - 0.5) * 8;
-    artwork.style.setProperty("--art-x", `${x}px`);
-    artwork.style.setProperty("--art-y", `${y}px`);
+  const progress = document.createElement("div");
+  progress.className = "scroll-progress";
+  progress.setAttribute("aria-hidden", "true");
+  document.body.append(progress);
+
+  let ticking = false;
+  const updateProgress = () => {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const amount = scrollable > 0 ? window.scrollY / scrollable : 0;
+    progress.style.transform = `scaleX(${Math.min(1, Math.max(0, amount))})`;
+    ticking = false;
+  };
+  window.addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(updateProgress);
   }, { passive: true });
+  updateProgress();
+
+  const hero = document.querySelector(".hero-canvas");
+  const collage = document.querySelector(".hero-collage");
+  if (!hero || !collage) return;
+
+  const moveArtwork = (clientX, clientY) => {
+    const bounds = hero.getBoundingClientRect();
+    const x = (clientX - bounds.left) / bounds.width - 0.5;
+    const y = (clientY - bounds.top) / bounds.height - 0.5;
+    collage.style.setProperty("--art-x", `${x * 10}px`);
+    collage.style.setProperty("--art-y", `${y * 8}px`);
+  };
+
+  if (window.matchMedia("(pointer: fine)").matches) {
+    hero.addEventListener("pointermove", (event) => moveArtwork(event.clientX, event.clientY), { passive: true });
+    hero.addEventListener("pointerleave", () => {
+      collage.style.setProperty("--art-x", "0px");
+      collage.style.setProperty("--art-y", "0px");
+    }, { passive: true });
+  } else {
+    hero.addEventListener("pointermove", (event) => {
+      if (event.pointerType === "touch") moveArtwork(event.clientX, event.clientY);
+    }, { passive: true });
+    hero.addEventListener("pointerup", () => {
+      collage.style.setProperty("--art-x", "0px");
+      collage.style.setProperty("--art-y", "0px");
+    }, { passive: true });
+  }
 });
