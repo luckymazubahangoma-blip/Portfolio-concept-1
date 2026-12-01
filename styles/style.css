@@ -354,7 +354,7 @@
 .hero__actions .text-link{transition:transform .25s ease,color .25s ease}.hero__actions .text-link:hover{transform:translateX(4px)}
 @keyframes studio-float{0%,100%{translate:0 0}50%{translate:0 -9px}}@keyframes studio-spin{to{transform:rotate(360deg)}}
 .intro-section{background:linear-gradient(125deg,#20211f 0%,#292b2a 100%)}.intro-content .display-heading{max-width:900px}
-.services-section{position:relative;overflow:hidden}.services-section::after{position:absolute;content:"✳";right:-.12em;top:1.2em;color:rgba(64,88,245,.055);font-size:clamp(12rem,24vw,25rem);line-height:1;pointer-events:none;transform:rotate(-12deg)}
+.services-section{position:relative;overflow:hidden}
 .services-list,.service-row{position:relative;z-index:1}.service-row{transition:padding .3s ease,background .3s ease}.service-row:hover{background:rgba(64,88,245,.035)}.service-row h3{transition:color .25s ease}.service-row:hover h3{color:var(--blue)}.service-mark{box-shadow:0 6px 16px rgba(32,33,31,.08)}
 .work-section{position:relative;overflow:hidden;background:linear-gradient(145deg,#eae6dc 0%,#e4e0d6 100%)}
 .project-card{transform:translateY(0);transition:transform .35s cubic-bezier(.2,.7,.2,1)}.project-card:hover{transform:translateY(-8px)}
