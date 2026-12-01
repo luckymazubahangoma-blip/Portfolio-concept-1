@@ -4,20 +4,140 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f4ec">
-  <meta name="description" content="Selected work from Studio Form, an independent creative studio website concept.">
-  <title>Work — Studio Form</title>
+  <meta name="description" content="A selection of brand identities, digital experiences and creative direction by Studio Form.">
+  <title>Selected Work — Studio Form</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles/global.css">
-  <link rel="stylesheet" href="styles/style.css?v=20261201-shared-chrome-2">
+  <link rel="stylesheet" href="styles/style.css?v=20261201-work-page-1">
   <script src="interactivity/main.js?v=20261201-shared-chrome-2" defer></script>
-  <script src="interactivity/script.js" defer></script>
+  <script src="interactivity/script.js?v=20261201-work-reveals-1" defer></script>
+  <script src="interactivity/work.js?v=20261201-work-filters-1" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to content</a>
   <div id="site-navigation"></div>
-  <main id="main-content"></main>
+
+  <main id="main-content" class="work-page">
+    <section class="work-hero section-pad" aria-labelledby="work-title">
+      <div class="page-width work-hero__inner">
+        <div class="work-hero__copy">
+          <p class="eyebrow reveal"><span class="eyebrow__dot"></span> A collection of good ideas <span class="eyebrow__separator">/</span> Selected work</p>
+          <h1 class="work-hero__title reveal" id="work-title">Made to<br>make a <em>mark.</em></h1>
+          <div class="work-hero__bottom reveal">
+            <p>Different briefs. Distinct points of view. A shared belief that thoughtful creative work should look good, feel right and do something meaningful.</p>
+            <a class="button button--dark" href="#selected-projects">Explore the projects <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <div class="work-hero__art reveal" aria-label="Abstract creative composition">
+          <div class="work-hero__art-grid"></div>
+          <div class="work-hero__art-paper work-hero__art-paper--lime"></div>
+          <div class="work-hero__art-paper work-hero__art-paper--coral"></div>
+          <div class="work-hero__art-orb"></div>
+          <div class="work-hero__art-glass"></div>
+          <span class="work-hero__art-word">GOOD<br><i>work.</i></span>
+          <span class="work-hero__art-sticker">IDEAS<br>IN FORM</span>
+          <span class="work-hero__art-caption">STUDIO FORM / INDEX 001</span>
+        </div>
+        <div class="work-hero__meta"><span>STRATEGY · IDENTITY · DIGITAL</span><span>AN INDEPENDENT CREATIVE STUDIO CONCEPT</span></div>
+      </div>
+    </section>
+
+    <section class="work-intro section-pad">
+      <div class="page-width work-intro__grid">
+        <p class="eyebrow reveal">01 / The portfolio</p>
+        <div class="work-intro__content">
+          <h2 class="display-heading reveal">A little bit of<br><span class="serif-italic">everything.</span><br>A lot of <span class="word-highlight word-highlight--coral">intention.</span></h2>
+          <div class="work-intro__note reveal"><p>We like the space where strategy meets expression. Each project starts with a different challenge, then finds its own visual language, rhythm and reason to be remembered.</p><span>Curiosity makes<br>the good stuff happen.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="work-gallery section-pad" id="selected-projects" aria-labelledby="gallery-title">
+      <div class="page-width">
+        <div class="work-gallery__heading">
+          <div><p class="eyebrow reveal">02 / Selected projects</p><h2 class="display-heading reveal" id="gallery-title">The good<br><span class="serif-italic">stuff.</span></h2></div>
+          <p class="reveal">A few imagined worlds, brought to life through identity, digital design and creative direction.</p>
+        </div>
+        <div class="work-filters reveal" role="group" aria-label="Filter projects">
+          <button class="work-filter is-active" type="button" data-filter="all" aria-pressed="true">All work <span>04</span></button>
+          <button class="work-filter" type="button" data-filter="identity" aria-pressed="false">Brand identity</button>
+          <button class="work-filter" type="button" data-filter="digital" aria-pressed="false">Digital</button>
+          <button class="work-filter" type="button" data-filter="direction" aria-pressed="false">Art direction</button>
+          <p class="work-filter-status" aria-live="polite">Showing 4 projects</p>
+        </div>
+
+        <div class="work-project-grid" data-project-grid>
+          <article class="work-project work-project--one reveal" data-category="identity direction">
+            <button class="work-project__visual work-visual--form" type="button" data-open-project="project-form" aria-label="View Form and Feeling project">
+              <span class="work-visual__sun"></span><span class="work-visual__ribbon">FORM<br><i>follows</i><br>feeling.</span><span class="work-visual__seal">F</span><span class="work-visual__label">01 / IDENTITY SYSTEM</span><span class="work-visual__view">VIEW PROJECT ↗</span>
+            </button>
+            <div class="work-project__caption"><div><span>BRAND IDENTITY · ART DIRECTION</span><h3>Form & Feeling</h3><p>A warmer, more human kind of design studio.</p></div><button type="button" class="work-project__arrow" data-open-project="project-form" aria-label="Open Form and Feeling details">↗</button></div>
+          </article>
+
+          <article class="work-project work-project--two reveal" data-category="digital identity">
+            <button class="work-project__visual work-visual--good" type="button" data-open-project="project-good" aria-label="View Good Things Studio project">
+              <span class="work-visual__ring"></span><span class="work-visual__type">GOOD<br><b>THINGS</b><br>GROW.</span><span class="work-visual__label">02 / DIGITAL EXPERIENCE</span><span class="work-visual__view">VIEW PROJECT ↗</span>
+            </button>
+            <div class="work-project__caption"><div><span>DIGITAL EXPERIENCE · WEB DESIGN</span><h3>Good Things Studio</h3><p>A bright digital home for ideas in bloom.</p></div><button type="button" class="work-project__arrow" data-open-project="project-good" aria-label="Open Good Things Studio details">↗</button></div>
+          </article>
+
+          <article class="work-project work-project--three reveal" data-category="identity">
+            <button class="work-project__visual work-visual--morrow" type="button" data-open-project="project-morrow" aria-label="View Morrow project">
+              <span class="work-morrow__shape"></span><span class="work-morrow__word">mor<br>row<span>.</span></span><span class="work-morrow__sub">OBJECTS FOR SLOWER LIVING</span><span class="work-visual__label">03 / BRAND WORLD</span><span class="work-visual__view">VIEW PROJECT ↗</span>
+            </button>
+            <div class="work-project__caption"><div><span>BRAND IDENTITY · PACKAGING</span><h3>Morrow Objects</h3><p>Everyday pieces with a quieter point of view.</p></div><button type="button" class="work-project__arrow" data-open-project="project-morrow" aria-label="Open Morrow Objects details">↗</button></div>
+          </article>
+
+          <article class="work-project work-project--four reveal" data-category="digital direction">
+            <button class="work-project__visual work-visual--north" type="button" data-open-project="project-north" aria-label="View Northline project">
+              <span class="work-north__sun"></span><span class="work-north__line"></span><span class="work-north__word">NORTH<br><i>line</i></span><span class="work-north__coordinates">35° 41' N<br>139° 41' E</span><span class="work-visual__label">04 / CAMPAIGN & WEB</span><span class="work-visual__view">VIEW PROJECT ↗</span>
+            </button>
+            <div class="work-project__caption"><div><span>DIGITAL · CREATIVE DIRECTION</span><h3>Northline Journal</h3><p>A visual journal for places worth getting lost in.</p></div><button type="button" class="work-project__arrow" data-open-project="project-north" aria-label="Open Northline Journal details">↗</button></div>
+          </article>
+        </div>
+        <p class="work-disclaimer">All projects shown are fictional showcase concepts created for this independent portfolio project.</p>
+      </div>
+    </section>
+
+    <section class="work-belief section-pad">
+      <div class="page-width work-belief__inner">
+        <p class="eyebrow reveal">03 / What makes it work</p>
+        <h2 class="display-heading reveal">Not just how it<br><span class="serif-italic">looks.</span> How it <span class="word-highlight word-highlight--blue">works.</span></h2>
+        <div class="work-belief__bottom reveal"><p>Beautiful is a good start. But the best work has a job to do: make the message clearer, the experience easier and the brand more recognisable.</p><a class="text-link" href="about.html">A little more about our thinking ↗</a></div>
+        <div class="work-belief__marks" aria-hidden="true"><span>CLARITY</span><span>CHARACTER</span><span>CRAFT</span></div>
+      </div>
+    </section>
+
+    <section class="work-services section-pad">
+      <div class="page-width">
+        <div class="work-services__heading"><div><p class="eyebrow reveal">04 / What we make</p><h2 class="display-heading reveal">The right idea.<br><span class="serif-italic">The right form.</span></h2></div><p class="reveal">A connected set of creative services, shaped around the needs of each project.</p></div>
+        <div class="work-services__list">
+          <a class="work-service reveal" href="contact.html"><span>01</span><div><h3>Brand identity</h3><p>Positioning, visual systems, naming and the building blocks of a recognisable brand.</p></div><b>↗</b></a>
+          <a class="work-service reveal" href="contact.html"><span>02</span><div><h3>Digital experiences</h3><p>Thoughtful websites and digital touchpoints that turn a good first impression into a useful experience.</p></div><b>↗</b></a>
+          <a class="work-service reveal" href="contact.html"><span>03</span><div><h3>Creative direction</h3><p>A distinctive visual point of view for campaigns, content and everything around the brand.</p></div><b>↗</b></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="work-cta section-pad">
+      <div class="page-width work-cta__panel reveal">
+        <div class="work-cta__scribble" aria-hidden="true">✳</div>
+        <p class="eyebrow">05 / Your turn</p>
+        <h2>Have a good<br><em>one in mind?</em></h2>
+        <p>Tell us what you're dreaming up. We'll bring curiosity, clear thinking and a little creative energy.</p>
+        <a class="button button--light" href="contact.html">Let's make it happen <span aria-hidden="true">↗</span></a>
+        <span class="work-cta__note">GOOD THINGS<br>START SOMEWHERE.</span>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="project-dialog" id="project-form" aria-labelledby="project-form-title"><div class="project-dialog__inner"><button class="project-dialog__close" type="button" data-close-project aria-label="Close project details">×</button><p class="eyebrow">PROJECT 01 / BRAND IDENTITY</p><h2 id="project-form-title">Form & Feeling</h2><p>A fictional identity for a creative studio that believes good design should feel as considered as it looks. The visual system pairs confident typography with warm colour, tactile shapes and a flexible set of brand elements.</p><div class="project-dialog__tags"><span>Positioning</span><span>Visual identity</span><span>Art direction</span></div><a class="button button--dark" href="contact.html">Discuss a similar project ↗</a></div></dialog>
+  <dialog class="project-dialog" id="project-good" aria-labelledby="project-good-title"><div class="project-dialog__inner"><button class="project-dialog__close" type="button" data-close-project aria-label="Close project details">×</button><p class="eyebrow">PROJECT 02 / DIGITAL EXPERIENCE</p><h2 id="project-good-title">Good Things Studio</h2><p>A bright, welcoming digital home for a fictional plant and lifestyle brand. The experience uses an easy editorial rhythm, clear product storytelling and playful graphic moments to make browsing feel effortless.</p><div class="project-dialog__tags"><span>Web design</span><span>Digital strategy</span><span>Art direction</span></div><a class="button button--dark" href="contact.html">Discuss a similar project ↗</a></div></dialog>
+  <dialog class="project-dialog" id="project-morrow" aria-labelledby="project-morrow-title"><div class="project-dialog__inner"><button class="project-dialog__close" type="button" data-close-project aria-label="Close project details">×</button><p class="eyebrow">PROJECT 03 / BRAND WORLD</p><h2 id="project-morrow-title">Morrow Objects</h2><p>A calm, tactile identity concept for a fictional homeware label. Restrained typography, earthy tones and simple graphic forms create a brand world that gives everyday objects room to speak.</p><div class="project-dialog__tags"><span>Brand identity</span><span>Packaging</span><span>Visual system</span></div><a class="button button--dark" href="contact.html">Discuss a similar project ↗</a></div></dialog>
+  <dialog class="project-dialog" id="project-north" aria-labelledby="project-north-title"><div class="project-dialog__inner"><button class="project-dialog__close" type="button" data-close-project aria-label="Close project details">×</button><p class="eyebrow">PROJECT 04 / CAMPAIGN & WEB</p><h2 id="project-north-title">Northline Journal</h2><p>A fictional travel and culture journal with a strong editorial voice. A flexible digital layout, considered image treatment and a simple navigation system make room for stories about places, people and perspective.</p><div class="project-dialog__tags"><span>Digital design</span><span>Campaign direction</span><span>Editorial</span></div><a class="button button--dark" href="contact.html">Discuss a similar project ↗</a></div></dialog>
+
   <div id="site-footer"></div>
 </body>
 </html>
