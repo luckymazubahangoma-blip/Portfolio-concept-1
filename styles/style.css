@@ -285,3 +285,43 @@
  .hero-art-caption{right:2%;bottom:0;font-size:.68rem}
 }
 @media(prefers-reduced-motion:reduce){.hero-collage{transition:none}}
+
+/* FINAL DESKTOP + MOBILE HERO COMPOSITION */
+.hero-canvas{display:block;min-height:690px}
+.hero-copy{width:50%;max-width:600px;padding:2.5rem 1.25rem 2rem clamp(1.5rem,4vw,4rem)}
+.hero__title{max-width:100%;font-size:clamp(3.3rem,6.2vw,6.5rem);line-height:.91;letter-spacing:-.085em}
+.hero__title em{white-space:nowrap}
+.hero-collage{top:3%;right:1%;width:51%;height:92%;overflow:visible}
+.collage-blue-strip{top:auto;right:12%;bottom:17%;left:auto;max-width:70%;padding:.45em .7em;background:var(--blue);border:5px solid #fffdf7;color:#fff;font-size:clamp(.9rem,1.55vw,1.5rem);line-height:1;letter-spacing:-.035em;white-space:nowrap;text-align:center;transform:rotate(-5deg);box-shadow:0 10px 20px rgba(32,33,31,.18)}
+.collage-photo--texture{z-index:3}
+.collage-blue-strip{z-index:5}
+.hero-art-caption{z-index:6}
+.collage-thread{display:none!important}
+@media(min-width:901px){
+ .hero-canvas{min-height:700px}
+ .hero-copy{width:49%;padding-left:clamp(2rem,4vw,4.5rem)}
+ .hero__title{font-size:clamp(3.5rem,6.1vw,6.4rem)}
+ .hero-collage{width:50%;right:1%;top:2%;height:94%}
+ .collage-blue-strip{right:10%;bottom:17%}
+}
+@media(max-width:900px){
+ .hero-canvas{min-height:780px}
+ .hero-copy{width:58%;padding:2.5rem 0 2rem 2rem}
+ .hero__title{font-size:clamp(3rem,7vw,5.2rem)}
+ .hero-collage{top:9%;right:-1%;width:49%;height:83%}
+ .collage-blue-strip{right:5%;bottom:18%;font-size:clamp(.85rem,2vw,1.2rem)}
+}
+@media(max-width:600px){
+ .hero{padding-top:6.5rem;padding-bottom:1.5rem}
+ .hero-canvas{width:calc(100% - 1.25rem);min-height:900px;display:block}
+ .hero-copy{width:100%;max-width:none;padding:2rem 1.15rem 0}
+ .hero__title{max-width:100%;font-size:clamp(3.4rem,14vw,5.1rem);line-height:.9}
+ .hero__intro{max-width:320px;margin-top:1rem}
+ .hero__actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.15rem}
+ .hero__signature{position:relative;z-index:6;gap:.5rem 1rem;margin-top:1.35rem;padding-top:.7rem;font-size:.48rem}
+ .hero-collage{top:54%;right:-2%;width:96%;height:43%;overflow:visible}
+ .collage-blue-strip{right:13%;bottom:16%;left:auto;max-width:none;padding:.42em .62em;border-width:4px;font-size:clamp(1rem,4.5vw,1.45rem)}
+ .collage-sticker{right:4%;bottom:5%;width:75px;font-size:.65rem}
+ .hero-art-caption{right:2%;bottom:0;font-size:.68rem}
+}
+@media(prefers-reduced-motion:reduce){.hero-collage{transition:none}}
