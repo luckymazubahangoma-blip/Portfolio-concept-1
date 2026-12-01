@@ -71,3 +71,40 @@ document.addEventListener("DOMContentLoaded", () => {
     }, { passive: true });
   }
 });
+
+
+// FAQ sequence: active answers follow scroll position and reverse naturally on scroll-up.
+document.addEventListener("DOMContentLoaded", () => {
+  const track = document.querySelector("[data-faq-track]");
+  if (!track) return;
+  const items = [...track.querySelectorAll("[data-faq-item]")];
+  if (!items.length) return;
+  let scheduled = false;
+
+  const setActive = (index) => {
+    items.forEach((item, itemIndex) => {
+      const active = itemIndex === index;
+      item.classList.toggle("is-active", active);
+      item.setAttribute("aria-expanded", String(active));
+    });
+  };
+
+  const updateFAQ = () => {
+    const bounds = track.getBoundingClientRect();
+    const totalTravel = Math.max(1, track.offsetHeight - window.innerHeight);
+    const travelled = Math.min(totalTravel, Math.max(0, -bounds.top));
+    const progress = travelled / totalTravel;
+    setActive(Math.min(items.length - 1, Math.floor(progress * items.length)));
+    scheduled = false;
+  };
+
+  const requestUpdate = () => {
+    if (scheduled) return;
+    scheduled = true;
+    window.requestAnimationFrame(updateFAQ);
+  };
+
+  window.addEventListener("scroll", requestUpdate, { passive: true });
+  window.addEventListener("resize", requestUpdate, { passive: true });
+  updateFAQ();
+});
