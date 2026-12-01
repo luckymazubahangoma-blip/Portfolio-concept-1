@@ -222,3 +222,33 @@
  .collage-scribble{top:6%;left:31%;font-size:2.8rem}
  .hero-art-caption{right:2%;bottom:1%;font-size:.7rem}
 }
+
+/* FINAL HERO RESPONSIVE FIX — keep the artwork and message together */
+.hero-canvas{width:min(100% - 9vw,1320px);min-height:690px}
+.hero-copy{max-width:650px}
+.hero-collage{z-index:1}
+.hero-copy{z-index:5}
+@media(max-width:900px){
+  .hero-canvas{width:min(100% - 2.5rem,1320px);min-height:780px}
+  .hero-copy{width:82%;padding:2.5rem 0 2rem 2rem}
+  .hero-collage{top:31%;right:-2%;width:78%;height:66%}
+}
+@media(max-width:600px){
+  .hero{padding-top:6.5rem;padding-bottom:1.5rem}
+  .hero-canvas{width:calc(100% - 1.25rem);min-height:870px;display:block}
+  .hero-copy{width:100%;max-width:none;padding:2rem 1.15rem 0}
+  .hero__title{font-size:clamp(3.55rem,15vw,5.25rem);line-height:.88}
+  .hero__intro{max-width:320px;margin-top:1rem}
+  .hero__actions{display:flex;gap:.8rem;margin-top:1.15rem}
+  .hero__signature{position:relative;z-index:6;gap:.5rem 1rem;margin-top:1.35rem;padding-top:.7rem;font-size:.48rem}
+  .hero-collage{top:54%;right:-3%;width:96%;height:43%;opacity:1}
+  .collage-paper--lime{right:8%;width:78%;height:84%}
+  .collage-paper--white{right:12%;width:76%;height:80%}
+  .collage-paper--coral{left:2%;width:23%;height:68%}
+  .collage-photo--portrait{top:12%;right:18%;width:32%;height:36%;border-width:5px}
+  .collage-photo--texture{right:12%;bottom:13%;width:43%;height:31%;border-width:5px}
+  .collage-blue-strip{top:43%;left:1%;font-size:clamp(1.15rem,5vw,1.8rem)}
+  .collage-sticker{right:4%;bottom:5%;width:75px;font-size:.65rem}
+  .collage-scribble{top:6%;left:31%;font-size:2.8rem}
+  .hero-art-caption{right:2%;bottom:1%;font-size:.7rem}
+}
