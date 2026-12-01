@@ -409,14 +409,14 @@
 @keyframes faq-line{0%,100%{transform:scaleX(.2)}50%{transform:scaleX(1)}}
 .faq-list{display:flex;flex-direction:column;gap:.65rem}
 .faq-item{overflow:hidden;border:1px solid rgba(255,255,255,.13);background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.025));box-shadow:inset 0 1px 0 rgba(255,255,255,.09);backdrop-filter:blur(14px);transition:border-color .45s ease,background .45s ease,box-shadow .45s ease}
-.faq-item h3{display:flex;align-items:center;gap:1rem;margin:0;padding:1.05rem 1.2rem;font-family:var(--font-display);font-size:clamp(.95rem,1.5vw,1.25rem);font-weight:500;letter-spacing:-.035em;line-height:1.3}
+.faq-item h3{display:flex;align-items:center;gap:1.1rem;margin:0;padding:1.35rem 1.5rem;font-family:var(--font-display);font-size:clamp(1.2rem,1.75vw,1.5rem);font-weight:500;letter-spacing:-.035em;line-height:1.35}
 .faq-item h3 span{color:#aaa99f;font-family:var(--font-body);font-size:.62rem;font-weight:700;letter-spacing:.1em}
 .faq-item h3::after{content:"+";display:grid;width:28px;height:28px;flex:0 0 28px;place-items:center;margin-left:auto;border:1px solid rgba(255,255,255,.2);border-radius:10px;color:#c9c8c0;transition:transform .4s ease,background .4s ease,color .4s ease}
 .faq-answer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.2,.7,.2,1),opacity .45s ease;opacity:0}
-.faq-answer p{overflow:hidden;max-width:560px;margin:0;padding:0 1.2rem;color:#c6c5bd;font-size:.9rem;line-height:1.8;transform:translateY(-7px);transition:transform .45s ease,padding .45s ease}
+.faq-answer p{overflow:hidden;max-width:620px;margin:0;padding:0 1.5rem;color:#c6c5bd;font-size:1.05rem;line-height:1.8;transform:translateY(-7px);transition:transform .45s ease,padding .45s ease}
 .faq-item.is-active{border-color:rgba(217,237,117,.55);background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.045));box-shadow:0 16px 35px rgba(0,0,0,.13),inset 0 1px 0 rgba(255,255,255,.16)}
 .faq-item.is-active h3{color:#fff}.faq-item.is-active h3::after{content:"−";transform:rotate(180deg);background:var(--lime);border-color:var(--lime);color:var(--ink)}
-.faq-item.is-active .faq-answer{grid-template-rows:1fr;opacity:1}.faq-item.is-active .faq-answer p{padding:0 1.2rem 1.25rem;transform:translateY(0)}
+.faq-item.is-active .faq-answer{grid-template-rows:1fr;opacity:1}.faq-item.is-active .faq-answer p{padding:0 1.5rem 1.5rem;transform:translateY(0)}
 @media(max-width:760px){
  .faq-scroll-track{height:100svh}.faq-stage{min-height:100svh;padding:5.5rem 0 2rem}
  .faq-layout{grid-template-columns:1fr;gap:1.4rem}.faq-intro .display-heading{font-size:clamp(2.6rem,10vw,4.2rem)}
