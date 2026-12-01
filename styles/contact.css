@@ -95,3 +95,78 @@
   .contact-scroll-card p{max-width:34ch;margin-inline:auto}
   .contact-scroll-card__mark{right:50%;transform:translateX(50%)}
 }
+
+
+/* Mobile scroll-card positioning: preserve the scroll sequence and keep the active panel fully in view. */
+@media (max-width:700px){
+  .contact-scroll-track{position:relative}
+  .contact-scroll-stage{
+    position:sticky!important;
+    top:0!important;
+    display:flex!important;
+    width:100%;
+    height:100vh!important;
+    height:100svh!important;
+    min-height:0!important;
+    align-items:center;
+    overflow:hidden!important;
+  }
+  .contact-scroll-layout{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:auto minmax(0,1fr);
+    align-content:center;
+    gap:clamp(.8rem,2svh,1.2rem)!important;
+    width:100%;
+    height:100%;
+    padding:clamp(4.8rem,10svh,6.2rem) 0 1rem!important;
+  }
+  .contact-scroll-intro .display-heading{
+    font-size:clamp(2.8rem,11.5vw,4.4rem)!important;
+    line-height:.9;
+  }
+  .contact-scroll-intro>p:not(.eyebrow){margin-top:.65rem!important;font-size:.82rem;line-height:1.55}
+  .contact-scroll-hint{margin-top:.8rem!important}
+  .contact-scroll-list{
+    position:relative;
+    display:block!important;
+    width:100%;
+    height:clamp(260px,43svh,390px);
+    min-height:0!important;
+    max-width:560px;
+    margin:0 auto!important;
+  }
+  .contact-scroll-card,
+  .contact-scroll-card.is-active{
+    position:absolute!important;
+    inset:0!important;
+    display:flex!important;
+    width:100%!important;
+    height:100%;
+    min-height:0!important;
+    margin:0!important;
+    padding:clamp(1.15rem,5vw,1.7rem)!important;
+    align-items:center!important;
+    justify-content:center!important;
+    text-align:center;
+  }
+  .contact-scroll-card h3{
+    margin:1rem 0 .8rem!important;
+    font-size:clamp(2.1rem,8.8vw,3.25rem)!important;
+    line-height:.92;
+    overflow-wrap:normal;
+  }
+  .contact-scroll-card p{
+    max-width:34ch;
+    margin:0 auto;
+    font-size:clamp(.76rem,3.4vw,.88rem)!important;
+    line-height:1.65;
+  }
+  .contact-scroll-card__mark{right:50%!important;bottom:3%!important;transform:translateX(50%)}
+}
+@media(max-width:390px){
+  .contact-scroll-layout{padding-top:4.7rem!important}
+  .contact-scroll-list{height:clamp(250px,41svh,350px)}
+  .contact-scroll-card{padding:1.05rem!important}
+  .contact-scroll-card h3{font-size:clamp(2rem,8.5vw,2.7rem)!important}
+}
