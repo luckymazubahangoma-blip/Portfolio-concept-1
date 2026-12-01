@@ -252,3 +252,36 @@
   .collage-scribble{top:6%;left:31%;font-size:2.8rem}
   .hero-art-caption{right:2%;bottom:1%;font-size:.7rem}
 }
+
+/* HERO LEGIBILITY PASS — clear text/artwork separation */
+.hero-canvas{position:relative;min-height:690px}
+.hero-copy{width:51%;max-width:610px;padding-right:1.5rem}
+.hero__title{max-width:610px;font-size:clamp(3.6rem,7.3vw,7.2rem);line-height:.9;letter-spacing:-.09em}
+.hero__highlight{padding-inline:.15em}
+.hero__intro{max-width:360px}
+.hero-collage{top:4%;right:0;width:53%;height:91%;overflow:hidden}
+.collage-blue-strip{top:48%;left:8%;max-width:85%;font-size:clamp(1.1rem,2.3vw,2.3rem);white-space:normal;line-height:1.02;text-align:center}
+.hero-art-caption{right:2%;bottom:3%;max-width:190px}
+@media(max-width:900px){
+ .hero-canvas{min-height:760px}
+ .hero-copy{width:55%;padding:2.5rem 0 2rem 2rem}
+ .hero__title{font-size:clamp(3.2rem,7.5vw,5.2rem)}
+ .hero-collage{top:8%;right:-1%;width:51%;height:84%}
+ .collage-blue-strip{top:47%;left:7%;font-size:clamp(1rem,2.6vw,1.7rem)}
+ .collage-sticker{width:82px}
+ .hero-art-caption{right:1%;bottom:2%;font-size:.72rem}
+}
+@media(max-width:600px){
+ .hero{padding-top:6.5rem;padding-bottom:1.5rem}
+ .hero-canvas{width:calc(100% - 1.25rem);min-height:890px;display:block}
+ .hero-copy{width:100%;max-width:none;padding:2rem 1.15rem 0}
+ .hero__title{max-width:100%;font-size:clamp(3.45rem,14vw,5.1rem);line-height:.9}
+ .hero__intro{max-width:320px;margin-top:1rem}
+ .hero__actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.15rem}
+ .hero__signature{position:relative;z-index:6;gap:.5rem 1rem;margin-top:1.35rem;padding-top:.7rem;font-size:.48rem}
+ .hero-collage{top:54%;right:-2%;width:96%;height:43%;overflow:visible}
+ .collage-blue-strip{top:44%;left:5%;max-width:82%;font-size:clamp(1.1rem,5vw,1.65rem)}
+ .collage-sticker{right:4%;bottom:5%;width:75px;font-size:.65rem}
+ .hero-art-caption{right:2%;bottom:0;font-size:.68rem}
+}
+@media(prefers-reduced-motion:reduce){.hero-collage{transition:none}}
