@@ -3,23 +3,508 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A creative agency website concept.">
-  <title>Home | Agency Concept</title>
+  <meta name="theme-color" content="#f8f6ef">
+  <meta name="description" content="An independent creative studio website concept exploring expressive digital experiences.">
+  <title>Home | Creative Studio Concept</title>
   <link rel="stylesheet" href="styles/global.css">
   <link rel="stylesheet" href="styles/style.css">
+
+  <!--
+    HOME PAGE — HERO ONLY
+    This first pass is intentionally self-contained in home.html so we can
+    review the direction before moving the styling or animation into other files.
+  -->
+  <style>
+    :root {
+      --hero-paper: #f8f6ef;
+      --hero-ink: #20211f;
+      --hero-muted: #77776f;
+      --hero-blue: #3f5cff;
+      --hero-coral: #ff765f;
+      --hero-lime: #d8ef73;
+      --hero-lilac: #b9a7f6;
+    }
+
+    body {
+      background: var(--hero-paper);
+      color: var(--hero-ink);
+    }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      min-height: min(850px, 100svh);
+      min-height: max(700px, 100svh);
+      overflow: hidden;
+      padding: clamp(5.5rem, 10vh, 8rem) clamp(1.25rem, 7vw, 7.5rem) 2rem;
+      background:
+        radial-gradient(ellipse at 78% 42%, rgba(255,255,255,.94) 0, rgba(255,255,255,0) 38%),
+        var(--hero-paper);
+    }
+
+    .hero::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      pointer-events: none;
+      content: "";
+      opacity: .22;
+      background-image: radial-gradient(#77776f .55px, transparent .55px);
+      background-size: 7px 7px;
+      mask-image: linear-gradient(90deg, #000, transparent 78%);
+    }
+
+    .hero__inner {
+      width: min(100%, 1440px);
+      margin: auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(320px, .95fr);
+      align-items: center;
+      gap: clamp(1rem, 4vw, 5rem);
+    }
+
+    .hero__copy {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+      padding: 2rem 0 3rem;
+    }
+
+    .hero__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .65rem;
+      margin: 0 0 2rem;
+      color: #55564f;
+      font: 700 .68rem/1.2 system-ui, sans-serif;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .hero__eyebrow::before {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--hero-coral);
+      box-shadow: 0 0 0 4px rgba(255,118,95,.14);
+      content: "";
+    }
+
+    .hero__title {
+      max-width: 780px;
+      margin: 0;
+      font-family: inherit;
+      font-size: clamp(3.6rem, 8.2vw, 8.2rem);
+      font-weight: 750;
+      letter-spacing: -.085em;
+      line-height: .91;
+    }
+
+    .hero__title span {
+      display: block;
+    }
+
+    .hero__title .hero__title-accent {
+      position: relative;
+      z-index: 0;
+      width: fit-content;
+      color: var(--hero-blue);
+    }
+
+    .hero__title-accent::after {
+      position: absolute;
+      z-index: -1;
+      right: -.04em;
+      bottom: .02em;
+      left: -.025em;
+      height: .13em;
+      border-radius: 100%;
+      background: var(--hero-lime);
+      content: "";
+      transform: rotate(-2deg);
+    }
+
+    .hero__description {
+      max-width: 440px;
+      margin: 2rem 0 0;
+      color: #66675f;
+      font-size: clamp(1rem, 1.35vw, 1.15rem);
+      line-height: 1.75;
+    }
+
+    .hero__actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2.25rem;
+    }
+
+    .hero__button {
+      display: inline-flex;
+      min-height: 54px;
+      align-items: center;
+      justify-content: center;
+      gap: .8rem;
+      padding: .9rem 1.35rem;
+      border: 1px solid var(--hero-ink);
+      border-radius: 999px;
+      background: var(--hero-ink);
+      color: #fff;
+      font: 650 .9rem/1 system-ui, sans-serif;
+      text-decoration: none;
+      transition: transform .25s ease, background .25s ease, color .25s ease;
+    }
+
+    .hero__button:hover {
+      background: var(--hero-blue);
+      border-color: var(--hero-blue);
+      transform: translateY(-3px);
+    }
+
+    .hero__button svg {
+      width: 16px;
+      height: 16px;
+      transition: transform .25s ease;
+    }
+
+    .hero__button:hover svg {
+      transform: translate(3px, -3px);
+    }
+
+    .hero__text-link {
+      padding: .8rem .25rem;
+      color: var(--hero-ink);
+      font: 650 .9rem/1 system-ui, sans-serif;
+      text-decoration-color: rgba(32,33,31,.35);
+      text-underline-offset: 5px;
+    }
+
+    .hero__art {
+      position: relative;
+      min-height: min(650px, 70vw);
+      display: grid;
+      place-items: center;
+      transform: translate3d(var(--art-x, 0), var(--art-y, 0), 0);
+      transition: transform .35s ease-out;
+      will-change: transform;
+    }
+
+    .hero__art::before {
+      position: absolute;
+      width: min(34vw, 470px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 35px 100px rgba(44,47,70,.08);
+      content: "";
+    }
+
+    .hero__art svg {
+      position: relative;
+      width: min(100%, 690px);
+      overflow: visible;
+      filter: drop-shadow(0 22px 18px rgba(42,48,90,.10));
+    }
+
+    .paint-path {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: paint-unfurl 2.2s cubic-bezier(.7,0,.2,1) .2s forwards;
+    }
+
+    .paint-path--blue { stroke: var(--hero-blue); }
+    .paint-path--coral { stroke: var(--hero-coral); animation-delay: .55s; }
+    .paint-path--lilac { stroke: var(--hero-lilac); animation-delay: .85s; }
+    .paint-path--lime { stroke: var(--hero-lime); animation-delay: 1.1s; }
+
+    .paint-orbit {
+      transform-origin: 50% 50%;
+      animation: orbit-drift 16s ease-in-out infinite alternate;
+    }
+
+    .paint-orbit--two {
+      animation-duration: 21s;
+      animation-direction: alternate-reverse;
+    }
+
+    .hero__art-note {
+      position: absolute;
+      right: 3%;
+      bottom: 9%;
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      color: #77776f;
+      font: 700 .62rem/1.3 system-ui, sans-serif;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      transform: rotate(-7deg);
+    }
+
+    .hero__art-note::before {
+      width: 28px;
+      height: 1px;
+      background: var(--hero-coral);
+      content: "";
+    }
+
+    .hero__bottom {
+      width: min(100%, 1440px);
+      margin: 2rem auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      color: #85857d;
+      font: 650 .65rem/1.4 system-ui, sans-serif;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .hero__scroll {
+      display: inline-flex;
+      align-items: center;
+      gap: .7rem;
+    }
+
+    .hero__scroll span {
+      display: grid;
+      width: 26px;
+      height: 26px;
+      place-items: center;
+      border: 1px solid rgba(32,33,31,.22);
+      border-radius: 50%;
+      color: var(--hero-ink);
+      animation: scroll-nudge 1.8s ease-in-out infinite;
+    }
+
+    .hero__scroll svg { width: 11px; height: 11px; }
+
+    @keyframes paint-unfurl {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes orbit-drift {
+      from { transform: rotate(-5deg) translateY(-5px) scale(.98); }
+      to { transform: rotate(5deg) translateY(7px) scale(1.02); }
+    }
+
+    @keyframes scroll-nudge {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(4px); }
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        min-height: auto;
+        padding-top: 7rem;
+      }
+      .hero__inner {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      .hero__copy {
+        padding: 1.5rem 0 0;
+      }
+      .hero__art {
+        min-height: 420px;
+        margin: -1rem auto -1rem;
+        width: min(100%, 600px);
+      }
+      .hero__art::before { width: min(58vw, 360px); }
+      .hero__art-note { right: 7%; bottom: 6%; }
+    }
+
+    @media (max-width: 560px) {
+      .hero {
+        min-height: 100svh;
+        padding: 6.5rem 1.2rem 1.25rem;
+      }
+      .hero__eyebrow {
+        margin-bottom: 1.4rem;
+        font-size: .58rem;
+      }
+      .hero__title {
+        font-size: clamp(3.4rem, 15vw, 5.5rem);
+      }
+      .hero__description {
+        max-width: 340px;
+        margin-top: 1.5rem;
+        font-size: .96rem;
+      }
+      .hero__actions {
+        gap: .7rem;
+        margin-top: 1.6rem;
+      }
+      .hero__button {
+        min-height: 49px;
+        padding: .8rem 1.1rem;
+        font-size: .82rem;
+      }
+      .hero__text-link { font-size: .82rem; }
+      .hero__art {
+        min-height: 300px;
+        width: calc(100% + 1.5rem);
+        margin: -.2rem -.75rem -.4rem;
+      }
+      .hero__art-note {
+        right: 4%;
+        bottom: 2%;
+        font-size: .52rem;
+      }
+      .hero__bottom {
+        margin-top: .8rem;
+        font-size: .55rem;
+        letter-spacing: .08em;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+      .paint-path { stroke-dashoffset: 0; }
+    }
+  </style>
 </head>
 <body>
-  <!-- Shared navigation will be loaded here. -->
+  <!-- Shared navigation is loaded from sections/navbar.html. -->
   <div id="site-navigation"></div>
 
   <main id="main-content">
-    <!-- Homepage sections will be planned and built here. -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <p class="hero__eyebrow">Independent creative studio · Website concept</p>
+
+          <h1 class="hero__title" id="hero-title">
+            <span>Ideas made</span>
+            <span class="hero__title-accent">impossible</span>
+            <span>to ignore.</span>
+          </h1>
+
+          <p class="hero__description">
+            We shape bold identities and thoughtful digital experiences for
+            brands ready to make their mark. Strategy, design and development —
+            brought together with intention.
+          </p>
+
+          <div class="hero__actions">
+            <a class="hero__button" href="work.html">
+              Explore our work
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4 16 16 4M6 4h10v10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a class="hero__text-link" href="contact.html">Have a project in mind?</a>
+          </div>
+        </div>
+
+        <div class="hero__art" aria-label="Abstract flowing paint artwork in blue, coral, lilac and lime">
+          <svg viewBox="0 0 680 650" role="img" aria-hidden="true">
+            <defs>
+              <linearGradient id="bluePaint" x1="120" y1="500" x2="520" y2="100" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#263FEA"/>
+                <stop offset=".55" stop-color="#536EFF"/>
+                <stop offset="1" stop-color="#8B9AFF"/>
+              </linearGradient>
+              <linearGradient id="coralPaint" x1="170" y1="150" x2="560" y2="480" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FF9A76"/>
+                <stop offset="1" stop-color="#F45D65"/>
+              </linearGradient>
+              <filter id="soften" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="1.2"/>
+              </filter>
+            </defs>
+
+            <g class="paint-orbit">
+              <path d="M103 364 C72 266 153 143 267 128 C361 116 396 198 474 187 C556 175 584 91 618 119"
+                    stroke="#D8EF73" stroke-width="28" opacity=".9" fill="none" stroke-linecap="round"/>
+              <path d="M103 364 C72 266 153 143 267 128 C361 116 396 198 474 187 C556 175 584 91 618 119"
+                    stroke="#F1F7D8" stroke-width="8" opacity=".8" fill="none" stroke-linecap="round"/>
+            </g>
+
+            <g class="paint-orbit paint-orbit--two">
+              <path d="M84 475 C171 548 233 481 258 398 C281 322 227 276 280 218 C332 161 415 204 456 274 C499 346 545 356 594 317"
+                    stroke="url(#coralPaint)" stroke-width="44" fill="none" stroke-linecap="round"/>
+              <path d="M84 475 C171 548 233 481 258 398 C281 322 227 276 280 218 C332 161 415 204 456 274 C499 346 545 356 594 317"
+                    stroke="#FFC0A9" stroke-width="7" opacity=".8" fill="none" stroke-linecap="round"/>
+            </g>
+
+            <path class="paint-path paint-path--blue"
+                  pathLength="1"
+                  d="M75 205 C129 95 231 78 291 146 C356 220 281 285 328 350 C381 424 495 366 529 439 C560 505 490 560 411 541 C324 521 292 456 219 478 C162 496 141 560 83 548"
+                  stroke="url(#bluePaint)" stroke-width="72"/>
+            <path class="paint-path paint-path--coral"
+                  pathLength="1"
+                  d="M190 90 C249 53 313 88 329 139 C344 187 304 211 322 249 C344 297 410 279 444 313"
+                  stroke="url(#coralPaint)" stroke-width="27"/>
+            <path class="paint-path paint-path--lilac"
+                  pathLength="1"
+                  d="M475 110 C530 143 539 205 502 241 C464 277 421 246 396 281"
+                  stroke="#B9A7F6" stroke-width="22"/>
+            <path class="paint-path paint-path--lime"
+                  pathLength="1"
+                  d="M115 395 C67 359 48 309 72 273"
+                  stroke="#D8EF73" stroke-width="19"/>
+
+            <g filter="url(#soften)" opacity=".55">
+              <circle cx="548" cy="488" r="9" fill="#FF765F"/>
+              <circle cx="145" cy="132" r="6" fill="#3F5CFF"/>
+              <circle cx="570" cy="220" r="5" fill="#B9A7F6"/>
+            </g>
+            <circle cx="548" cy="488" r="5" fill="#FF765F"/>
+            <circle cx="145" cy="132" r="4" fill="#3F5CFF"/>
+            <circle cx="570" cy="220" r="4" fill="#B9A7F6"/>
+          </svg>
+          <p class="hero__art-note">A little less ordinary</p>
+        </div>
+      </div>
+
+      <div class="hero__bottom">
+        <span>Independent concept · Not a live agency</span>
+        <span class="hero__scroll">
+          Scroll to explore
+          <span aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none">
+              <path d="M8 2.5v10m0 0 4-4m-4 4-4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </span>
+      </div>
+    </section>
   </main>
 
-  <!-- Shared footer will be loaded here. -->
+  <!-- Shared footer remains untouched while we review the hero. -->
   <div id="site-footer"></div>
 
   <script src="interactivity/main.js" defer></script>
   <script src="interactivity/script.js" defer></script>
+  <script>
+    // Small pointer response for the artwork. It is disabled for touch
+    // devices and reduced-motion preferences to keep the hero comfortable.
+    (() => {
+      const art = document.querySelector(".hero__art");
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const finePointer = window.matchMedia("(pointer: fine)").matches;
+
+      if (!art || reduceMotion || !finePointer) return;
+
+      window.addEventListener("pointermove", (event) => {
+        const x = (event.clientX / window.innerWidth - 0.5) * 10;
+        const y = (event.clientY / window.innerHeight - 0.5) * 10;
+        art.style.setProperty("--art-x", x + "px");
+        art.style.setProperty("--art-y", y + "px");
+      }, { passive: true });
+    })();
+  </script>
 </body>
 </html>
