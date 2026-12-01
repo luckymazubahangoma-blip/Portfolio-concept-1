@@ -8,3 +8,38 @@
 @media(max-width:700px){.contact-hero{padding-top:7.5rem}.contact-hero__inner{grid-template-columns:1fr;gap:1.4rem}.contact-hero__title{font-size:clamp(4.8rem,19vw,7rem)}.contact-hero__bottom{margin-top:1.5rem}.contact-hero__bottom p{font-size:.88rem}.contact-hero__art{min-height:370px;border-radius:24px}.contact-hero__art-word{font-size:clamp(4.2rem,17vw,6rem)}.contact-hero__meta{font-size:.45rem;letter-spacing:.07em}.contact-form-layout{grid-template-columns:1fr;gap:2.5rem}.contact-form-aside{position:static}.contact-form-aside .display-heading{font-size:clamp(3.4rem,13vw,5.6rem)}.contact-form-aside__intro{margin-top:1.2rem}.contact-detail-card{margin-top:1.5rem}.contact-aside-note{margin-top:1.8rem}.contact-form{padding:1.35rem;border-radius:22px}.contact-form__grid{grid-template-columns:1fr;gap:1rem}.form-field--full{grid-column:auto}.contact-form__submit{align-items:flex-start;flex-direction:column;gap:.8rem}.contact-form__submit p{max-width:300px}.contact-scroll-stage{min-height:100vh}.contact-scroll-layout{grid-template-columns:1fr;gap:1.7rem;padding-block:5rem 3rem}.contact-scroll-intro .display-heading{font-size:clamp(3.5rem,13vw,5.7rem)}.contact-scroll-intro>p:not(.eyebrow){margin-top:.9rem}.contact-scroll-hint{margin-top:1.2rem}.contact-scroll-list{min-height:360px}.contact-scroll-card{min-height:340px;padding:1.7rem;border-radius:22px}.contact-scroll-card h3{font-size:clamp(2.7rem,11vw,4.3rem);margin:1.4rem 0 .9rem}.contact-scroll-card p{font-size:.8rem}.contact-last-call__panel{min-height:470px;padding:3rem 1.5rem;border-radius:24px}.contact-last-call__panel h2{font-size:clamp(4rem,17vw,6.5rem)}.contact-last-call__orb{top:9%;right:4%;width:42%}.contact-last-call__note{right:7%;bottom:7%;font-size:.48rem}}
 @media(max-width:390px){.contact-hero__art{min-height:320px}.contact-hero__meta{font-size:.4rem}.contact-form{padding:1.1rem}.contact-scroll-card{padding:1.35rem}.contact-scroll-card h3{font-size:2.65rem}}
 @media(prefers-reduced-motion:reduce){.contact-scroll-card{transition:none!important}.contact-scroll-stage{position:relative;min-height:0}.contact-scroll-list{display:grid;gap:1rem}.contact-scroll-card{position:relative;opacity:1;transform:none}}
+
+
+/* Mobile scroll cards: keep the four numbered panels centred and readable. */
+@media(max-width:700px){
+  .contact-scroll-list{
+    width:100%;
+    max-width:560px;
+    min-width:0;
+    justify-self:center;
+    margin-inline:auto;
+  }
+  .contact-scroll-card{
+    left:0;
+    right:0;
+    width:100%;
+    max-width:100%;
+    margin-inline:auto;
+    text-align:center;
+    align-items:center;
+  }
+  .contact-scroll-card__number,
+  .contact-scroll-card h3,
+  .contact-scroll-card p{
+    width:100%;
+    text-align:center;
+  }
+  .contact-scroll-card p{
+    max-width:36ch;
+    margin-inline:auto;
+  }
+  .contact-scroll-card__mark{
+    right:50%;
+    transform:translateX(50%);
+  }
+}
